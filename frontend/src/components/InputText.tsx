@@ -33,7 +33,9 @@ export function InputText({ label, placeholder, icon, type, classname , ...rest 
                         type="button"
                         onClick={() => setVisible((prev) => !prev)}
                         aria-label={visible ? "Ocultar senha" : "Mostrar senha"}
-                        className="text-gray-500 px-2 mr-2"
+                        className={`text-gray-500 px-2 mr-2 ${
+                            classname || "text-gray-500"
+                        }`}
                     >
                         { visible ? <IconEye size={20}/> : <IconEyeClosed size={20} />}
                     </button>

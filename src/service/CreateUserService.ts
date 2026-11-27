@@ -18,8 +18,8 @@ export class CreateUserService {
             throw new Error("Usuário já existe!");
         }
 
-        if (userAlreadyExists) {
-            throw new Error("Número de telefone já existe!")
+        if (userMobileNumber) {
+            throw new Error("Número de telefone já existe!");
         };
 
         const userProfile = await profileRepository.findOne({

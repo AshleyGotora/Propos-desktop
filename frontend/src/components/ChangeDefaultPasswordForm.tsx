@@ -1,4 +1,4 @@
-import { useState, type SubmitEvent } from "react";
+import { useEffect, useState, type SubmitEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { http } from "../api/http";
 import { InputText } from "./InputText";
@@ -18,8 +18,31 @@ export function ChangeDefaultPasswordForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [isFading, setIsFading] = useState(false)
 
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!error) {
+      setIsFading(false);
+      return;
+    }
+
+
+    const fadeTimer = setTimeout(() => {
+      setIsFading(true);
+    }, 2700);
+
+    const clearTimer = setTimeout(() => {
+      setIsFading(false);
+      setError("")
+    }, 3000);
+
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(clearTimer);
+    }
+  }, [error])
 
   async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -44,7 +67,7 @@ export function ChangeDefaultPasswordForm() {
       };
 
       if (!data.must_change_password) {
-        navigate(route[data.profile ?? "/login"]);
+        navigate(route[data.profile] ?? "/login");
         return;
       }
     } catch (err) {

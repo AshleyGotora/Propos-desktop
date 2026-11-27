@@ -17,6 +17,26 @@ import { ChangeDefaultPasswordForm } from "./components/ChangeDefaultPasswordFor
           path="/login"
           element={<LoginForm />}
         />
+
+        <Route
+          path="/admin"
+          element={<p>Admin</p>}
+        />
+
+        <Route
+          path="/super-operator"
+          element={<p>Super Operador</p>}
+        />
+
+        <Route
+          path="/admin"
+          element={<p>Operador</p>}
+        />
+
+        <Route
+          path="/admin"
+          element={<p>Auditor</p>}
+        />
       </Routes>
     );
   }

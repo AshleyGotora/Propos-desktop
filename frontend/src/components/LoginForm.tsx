@@ -28,12 +28,12 @@ export default function LoginForm() {
 
     const fadeTimer = setTimeout(() => {
       setIsFading(true);
-    }, 3700);
+    }, 2700);
 
     const clearTimer = setTimeout(() => {
       setIsFading(false);
       setError("");
-    }, 4000);
+    }, 3000);
 
     return () => {
       clearTimeout(fadeTimer);
